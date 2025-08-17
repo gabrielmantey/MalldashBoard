@@ -1,0 +1,243 @@
+/* ===== Body & Slideshow ===== */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.slideshow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+/* ===== Auth Container ===== */
+.auth-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 480px;
+  max-width: 90%;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+/* ===== Form Toggle ===== */
+.form-toggle {
+  display: flex;
+  width: 100%;
+  background: rgba(0, 100, 0, 0.5);
+  border-radius: 50px;
+  margin-bottom: 35px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.form-toggle button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 15px 0;
+  font-weight: 600;
+  color: #fff;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.form-toggle button.active {
+  color: #FFD700;
+}
+
+.form-toggle::before {
+  content: '';
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  background: #FFD700;
+  border-radius: 50px;
+  top: 0;
+  left: 0;
+  transition: all 0.4s ease;
+  z-index: 1;
+}
+
+#show-register.active ~ .form-toggle::before {
+  left: 50%;
+}
+
+/* ===== Forms ===== */
+.auth-form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: all 0.4s ease;
+}
+
+.auth-form.hidden {
+  display: none;
+}
+
+.auth-form h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #FFD700;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* ===== Inputs, Selects, Buttons, Upload Label ===== */
+.auth-form input,
+.auth-form select,
+.auth-form button,
+.upload-label {
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 18px;
+  border-radius: 30px;
+  font-size: 15px;
+  display: block;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.auth-form input,
+.auth-form select {
+  border: 1px solid #FFD700;
+  color: #fff;
+  background: rgba(0, 100, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.auth-form input::placeholder,
+.auth-form select {
+  color: #fff;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  outline: none;
+  border-color: #FFD700;
+  background: rgba(0, 100, 0, 0.6);
+}
+
+.auth-form button {
+  border: none;
+  background: #FFD700;
+  color: #006400;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.auth-form button:hover {
+  background: #FFA500;
+}
+
+.upload-label {
+  border: 2px dashed #FFD700;
+  color: #fff;
+  font-weight: 500;
+  background: rgba(0, 100, 0, 0.4);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.upload-label:hover {
+  background: rgba(0, 100, 0, 0.6);
+}
+
+.upload-label i {
+  margin-right: 8px;
+}
+
+.upload-label input {
+  display: none;
+}
+
+/* ===== Generated ID ===== */
+.generated-id {
+  display: none; /* hidden by default */
+  border: 1px dashed #FFD700;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  background: rgba(0, 100, 0, 0.4);
+  padding: 12px 15px;
+  text-align: center;
+  margin-bottom: 20px;
+  border-radius: 25px;
+}
+
+.generated-id.show {
+  display: block; /* show when JS adds 'show' */
+}
+
+/* ===== Form Message ===== */
+.form-message {
+  text-align: center;
+  color: #FFD700;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 500px) {
+  .auth-container {
+    width: 90%;
+    padding: 40px 20px;
+  }
+
+  .auth-form {
+    max-width: 100%;
+  }
+
+  .auth-form input,
+  .auth-form select,
+  .auth-form button,
+  .upload-label,
+  .generated-id {
+    width: 100%;
+    max-width: 100%;
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+
+  .auth-form h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+}

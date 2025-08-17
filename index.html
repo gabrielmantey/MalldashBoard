@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory App Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>INVENTORY APP</h2>
+
+      <!-- Profile Section -->
+      <div class="profile-section">
+        <img id="profile-pic" src="images/default-avatar.png" alt="Profile Picture">
+        <div class="profile-info">
+          <p id="profile-name">Guest User</p>
+          <small id="profile-id">ID: -</small>
+        </div>
+        <button id="logout-btn" class="logout-btn">Logout</button>
+      </div>
+
+      <h3>Categories</h3>
+      <ul class="menu">
+        <!-- Perishable Goods -->
+        <li>
+          <button class="dropdown-btn"><i class="fas fa-carrot"></i> Perishable Goods <i class="fas fa-chevron-down"></i></button>
+          <ul class="submenu">
+            <li data-content="Vegetables">Vegetables</li>
+            <li data-content="Livestocks">Livestocks</li>
+            <li data-content="Dairy Products">Dairy Products</li>
+            <li data-content="Foods">Foods (eggs, pastries, finger foods, fresh juice)</li>
+          </ul>
+        </li>
+
+        <!-- Non-Perishable -->
+        <li>
+          <button class="dropdown-btn"><i class="fas fa-box"></i> Non-Perishable <i class="fas fa-chevron-down"></i></button>
+          <ul class="submenu">
+            <li data-content="Canned goods">Canned goods</li>
+            <li data-content="Dried goods">Dried goods</li>
+            <li data-content="Packaged goods">Packaged goods</li>
+          </ul>
+        </li>
+
+        <!-- Home -->
+        <li>
+          <button class="dropdown-btn"><i class="fas fa-home"></i> Home <i class="fas fa-chevron-down"></i></button>
+          <ul class="submenu">
+            <li data-content="Furniture">Furniture</li>
+            <li data-content="Home Decor">Home Decor</li>
+            <li data-content="Kitchen">Kitchen & Dining</li>
+            <li data-content="Bedding">Bedding</li>
+            <li data-content="Storage">Storage & Organization</li>
+          </ul>
+        </li>
+
+        <!-- Electronics -->
+        <li>
+          <button class="dropdown-btn"><i class="fas fa-tv"></i> Electronics <i class="fas fa-chevron-down"></i></button>
+          <ul class="submenu">
+            <li data-content="TVs">TVs & Home theater</li>
+            <li data-content="Computers">Computers & Tablets</li>
+            <li data-content="Cameras">Cameras & Camcorders</li>
+            <li data-content="Audio">Audio</li>
+            <li data-content="Games">Video Games</li>
+            <li data-content="Wearables">Wearable Technology</li>
+          </ul>
+        </li>
+
+        <!-- Fashion -->
+        <li>
+          <button class="dropdown-btn"><i class="fas fa-tshirt"></i> Fashion <i class="fas fa-chevron-down"></i></button>
+          <ul class="submenu">
+            <li data-content="Clothing">Clothing (Men & Women)</li>
+            <li data-content="Shoes">Shoes</li>
+            <li data-content="Accessories">Accessories</li>
+          </ul>
+        </li>
+
+        <!-- Grocery -->
+        <li>
+          <button class="dropdown-btn"><i class="fas fa-shopping-basket"></i> Grocery <i class="fas fa-chevron-down"></i></button>
+          <ul class="submenu">
+            <li data-content="Food">Food</li>
+            <li data-content="Beverages">Beverages</li>
+            <li data-content="Household">Household essentials</li>
+            <li data-content="Pet Supplies">Pet Supplies</li>
+          </ul>
+        </li>
+
+        <!-- Sports -->
+        <li>
+          <button class="dropdown-btn"><i class="fas fa-dumbbell"></i> Sports & Outdoors <i class="fas fa-chevron-down"></i></button>
+          <ul class="submenu">
+            <li data-content="Equipment">Sport Equipments</li>
+            <li data-content="Outdoor">Outdoor Recreation</li>
+            <li data-content="Wear">Sport Wears</li>
+          </ul>
+        </li>
+
+        <!-- Health -->
+        <li>
+          <button class="dropdown-btn"><i class="fas fa-heartbeat"></i> Health & Wellness <i class="fas fa-chevron-down"></i></button>
+          <ul class="submenu">
+            <li data-content="Vitamins">Vitamins & Supplements</li>
+            <li data-content="Personal Care">Personal Care</li>
+            <li data-content="OTC">OTC and FSA/HAS</li>
+          </ul>
+        </li>
+
+        <!-- Beauty -->
+        <li>
+          <button class="dropdown-btn"><i class="fas fa-spa"></i> Beauty <i class="fas fa-chevron-down"></i></button>
+          <ul class="submenu">
+            <li data-content="Makeup">Makeup</li>
+            <li data-content="Skincare">Skincare</li>
+            <li data-content="Haircare">Haircare</li>
+          </ul>
+        </li>
+
+        <!-- Automotive -->
+        <li>
+          <button class="dropdown-btn"><i class="fas fa-car"></i> Automotive <i class="fas fa-chevron-down"></i></button>
+          <ul class="submenu">
+            <li data-content="Tires">Tires</li>
+            <li data-content="Parts">Auto Parts</li>
+            <li data-content="Accessories">Auto Accessories</li>
+          </ul>
+        </li>
+
+        <!-- Mothercare -->
+        <li>
+          <button class="dropdown-btn"><i class="fas fa-baby"></i> Mothercare <i class="fas fa-chevron-down"></i></button>
+          <ul class="submenu">
+            <li data-content="Diapers">Diapers & Wipes</li>
+            <li data-content="Baby Clothes">Baby Clothes & Shoes</li>
+            <li data-content="Strollers">Strollers</li>
+            <li data-content="Car Seats">Car Seats</li>
+          </ul>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <h1>Welcome to Inventory Dashboard</h1>
+      <p>Select a category or sub-category to view details.</p>
+      <div class="actions">
+        <button id="add-product"><i class="fas fa-plus"></i> Add Product</button>
+        <button id="generate-report"><i class="fas fa-file-alt"></i> Generate Report</button>
+        <button id="track-performance"><i class="fas fa-chart-line"></i> Track Performance</button>
+      </div>
+      <div id="content-area">
+        <p><i class="fas fa-info-circle"></i> Content will appear here when you select from the sidebar.</p>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
